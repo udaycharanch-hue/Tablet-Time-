@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="alert-url" content="">
+<meta name="vapid-key" content="">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0a0f16">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://*.workers.dev; worker-src 'self'; manifest-src 'self'; media-src 'self'; script-src 'sha256-Z3n4m5F4l+laEH/vSNmGX13Ujh3ccwKtmagfF1cTAgI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Tablet Time – Every dose, right on cue</title>
+<meta name="claude:search" content="Tablet Time is a medicine reminder app. You log in with a name and PIN, add tablets with a photo and time, and get ringing reminders, refill dates and a health locker for reports and prescriptions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f16;--panel:#121a24;--ink:#efe8dc;--mute:#9aa4af;--amber:#f0b35e;--teal:#4cc3b0;--red:#ef6a5b;--line:rgba(239,232,220,.14);
+--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"],:root[data-theme="dark"]{color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{display:flex;align-items:center;gap:10px;font:600 26px/1 var(--serif);letter-spacing:.01em;text-decoration:none}
+.logo i{width:30px;height:12px;border-radius:12px;background:linear-gradient(90deg,var(--amber) 50%,var(--ink) 50%);transform:rotate(-30deg);box-shadow:0 0 18px rgba(240,179,94,.5)}
+nav a{margin-left:26px;text-decoration:none;color:var(--mute);font-size:15px}
+nav a:hover{color:var(--ink)}
+.hero{position:relative;min-height:calc(100vh - 90px);min-height:calc(100svh - 90px);display:grid;align-items:center;overflow:hidden;border-radius:6px}
+.hero::before,.hero::after{content:"";position:absolute;left:0;right:0;height:50%;background:#000;z-index:3;transition:transform 1.6s cubic-bezier(.7,0,.2,1) .3s}
+.hero::before{top:0;transform:translateY(-100%)}.hero::after{bottom:0;transform:translateY(100%)}
+.hero:not(.open)::before{transform:translateY(0)}.hero:not(.open)::after{transform:translateY(0)}
+.hero .glow{position:absolute;inset:0;background:radial-gradient(60% 55% at 72% 50%,rgba(240,179,94,.22),transparent 70%),radial-gradient(40% 40% at 20% 100%,rgba(76,195,176,.10),transparent 70%)}
+.hero .bar{position:absolute;left:0;right:0;height:7vh;background:#000;z-index:2}
+.hero .bar.t{top:0}.hero .bar.b{bottom:0}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:12vh 0}
+h1{font:600 clamp(48px,8vw,104px)/.95 var(--serif);margin:0 0 24px;letter-spacing:-.01em}
+.lede{color:var(--mute);max-width:46ch;margin:0 0 34px;font-size:18px}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:transparent;cursor:pointer;font-family:inherit}
+.btn.pri{background:var(--amber);color:#1a1205;border-color:var(--amber)}
+.btn.pri:hover{background:#f6c27a}.btn:hover{border-color:var(--ink)}
+.btn+.btn{margin-left:10px}
+.capsule{position:relative;width:min(300px,70%);aspect-ratio:2.3;margin:0 auto;border-radius:200px;transform:rotate(-24deg);background:linear-gradient(90deg,var(--amber) 50%,#f4eee3 50%);box-shadow:0 0 90px 10px rgba(240,179,94,.35),0 40px 80px rgba(0,0,0,.6);animation:float 7s ease-in-out infinite}
+.capsule::after{content:"";position:absolute;inset:8% 6% auto 6%;height:22%;border-radius:200px;background:linear-gradient(rgba(255,255,255,.55),transparent)}
+@keyframes float{50%{transform:rotate(-20deg) translateY(-12px)}}
+section{padding:110px 0 0}
+h2{font:600 clamp(34px,5vw,58px)/1.05 var(--serif);margin:0 0 18px;max-width:18ch}
+.sub{color:var(--mute);max-width:52ch;margin:0 0 48px}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+.feat div{padding:26px 0 26px 20px;border-top:1px solid var(--line);border-left:2px solid var(--amber)}
+.feat div:nth-child(even){border-left-color:var(--teal)}
+.feat h3{font:600 26px/1.15 var(--serif);margin:0 0 6px}
+.feat p{margin:0;color:var(--mute);font-size:16px;max-width:44ch}
+.demo{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:start}
+.phone{background:var(--panel);border:1px solid var(--line);border-radius:38px;padding:26px 22px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 8px #0d141d}
+.phone small{color:var(--mute);font-size:13px}
+.phone h4{font:600 30px/1.1 var(--serif);margin:4px 0 16px}
+.photo{display:grid;place-items:center;height:150px;border-radius:22px;background:radial-gradient(circle at 50% 40%,#25344a,#101823);margin-bottom:12px}
+.pill{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ddd5c6 70%);color:#5a4a2c;display:grid;place-items:center;font:700 22px var(--serif);box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.row{display:flex;gap:10px;margin-top:16px}.row .btn{flex:1;padding:12px 8px;text-align:center}
+.ghost{width:100%;margin-top:10px;margin-left:0!important;color:var(--mute);font-size:14px}
+.bar-p{height:6px;border-radius:6px;background:var(--line);margin:8px 0 26px;overflow:hidden}
+.bar-p i{display:block;height:100%;width:0;background:var(--teal);transition:width .6s}
+ul.feed{list-style:none;margin:0;padding:0}
+.feed li{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line);animation:in .5s}
+.feed time{color:var(--mute);font-size:13px;min-width:64px}
+.feed .ok{color:var(--teal)}.feed .bad{color:var(--red)}.feed .info{color:var(--amber)}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+.vault{display:flex;flex-wrap:wrap;gap:12px}
+.vault span{padding:12px 20px;border:1px solid var(--line);border-radius:999px;color:var(--mute);font-size:15px}
+footer{margin-top:130px;padding:40px 0 48px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:15px}
+footer b{display:block;margin-top:6px;color:var(--ink);font:600 22px var(--serif);letter-spacing:.12em}
+@media(max-width:860px){.hero-in,.demo,.feat{grid-template-columns:1fr}.hero-in{padding:9vh 0}.capsule{width:200px;order:-1}nav a:not(:last-child){display:none}section{padding-top:80px}.phone{max-width:380px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.btn:disabled{opacity:.4;cursor:default}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.form .full{grid-column:1/-1}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:16px}
+input::file-selector-button{margin-right:10px;border:0;border-radius:8px;padding:6px 10px;background:var(--line);color:var(--ink);font:inherit;font-size:13px}
+::-webkit-calendar-picker-indicator{filter:invert(.8)}
+.meds,.entries{list-style:none;margin:22px 0 0;padding:0}
+.meds li,.entries li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.meds small,.entries small{color:var(--mute)}
+.meds small.low,.entries small.low{color:var(--amber)}
+.mini{background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:13px}
+.mini:hover{color:var(--ink);border-color:var(--ink)}
+.vault button{padding:12px 20px;border:1px solid var(--line);border-radius:999px;color:var(--mute);background:none;font:inherit;font-size:15px;cursor:pointer}
+.vault button:hover{color:var(--ink)}
+.vault button.on{border-color:var(--amber);color:var(--ink)}
+.vpanel{margin-top:36px;max-width:760px}
+.photo img{width:120px;height:120px;object-fit:cover;border-radius:50%;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+@media(max-width:860px){.form{grid-template-columns:1fr}}
+.hero::before{animation:up 1.4s .3s forwards cubic-bezier(.7,0,.2,1)}.hero::after{animation:dn 1.4s .3s forwards cubic-bezier(.7,0,.2,1)}
+.hero:not(.open)::before,.hero:not(.open)::after{transform:none}
+@keyframes up{to{transform:translateY(-100%)}}@keyframes dn{to{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){.hero::before,.hero::after{display:none}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:-24px 0 36px}.tools .btn{margin:0;padding:10px 18px;min-height:44px}
+.rail{position:relative;height:36px;margin:0 8px 22px;border-bottom:2px solid var(--line)}
+.rail i{position:absolute;bottom:-8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--amber)}
+.rail i.taken{background:var(--teal)}.rail i.missed{background:var(--red)}
+.rail b{position:absolute;bottom:0;width:2px;height:28px;background:var(--ink)}
+#alert{position:fixed;z-index:20;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;padding:18px;border-radius:18px;background:var(--panel);border:2px solid var(--amber);box-shadow:0 20px 60px #000}
+#alert p{margin:0 0 12px}#alert[hidden]{display:none}
+.wrap{max-width:720px}header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);justify-content:flex-start;gap:14px;padding:14px 0}
+header .mini{font-size:22px;min-width:48px;min-height:48px}
+#side{position:fixed;z-index:30;top:0;bottom:0;left:0;width:min(300px,84vw);padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));background:var(--panel);display:flex;flex-direction:column;gap:4px;overflow-y:auto;transform:translateX(-105%);visibility:hidden;transition:.25s}
+#side.open{transform:none;visibility:visible}#side .logo{margin:0 8px 16px}
+#side button{border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:11px 12px;border-radius:12px;cursor:pointer}#side button:hover,#side button.cur{background:var(--line)}
+#shade{position:fixed;inset:0;z-index:25;background:#000a;display:none}#shade.open{display:block}
+.me{margin-top:auto;display:flex;gap:12px;align-items:center;padding:14px 8px 0;border-top:1px solid var(--line)}.me b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--amber);color:#1a1205}.me small{display:block;color:var(--mute);font-size:12px}
+section[data-view]{display:none;padding-top:16px}section[data-view].on{display:block}h1{font-size:clamp(56px,16vw,96px);margin:0;text-align:center}.lede{text-align:center;margin:8px auto 24px}
+.phone{max-width:none}.photo{height:auto;min-height:220px}.photo img{width:100%;height:320px;border-radius:18px;object-fit:contain;cursor:zoom-in}
+.thumb{width:56px;height:56px;border-radius:12px;object-fit:cover;cursor:zoom-in}.meds li>div{flex:1}
+.wide{display:block;width:100%;margin:14px 0 0!important;padding:18px;font-size:18px;text-align:center}.bar-p{margin-top:28px}
+dialog{width:min(560px,94vw);max-height:92vh;border:1px solid var(--line);border-radius:24px;background:var(--panel);color:var(--ink);padding:22px}dialog::backdrop{background:#000d}
+.x{float:right}#pre,#rimg img{width:100%;max-height:50vh;object-fit:contain;border-radius:16px}
+#ring,#viewer{width:100vw;height:100%;max-width:100vw;max-height:100%;margin:0;border:0;border-radius:0;text-align:center;box-sizing:border-box}#rimg .pill{margin:30px auto;width:160px;height:160px;font-size:48px}
+#vimg{display:block;width:100%;height:85%;object-fit:contain;clear:both}
+details{padding:16px 0;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600}
+footer b{font-size:clamp(36px,10vw,60px)}.skills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0}.skills span{padding:12px 20px;border:1px solid var(--amber);border-radius:999px;color:var(--ink);font:600 24px var(--serif)}
+body.locked .wrap{display:none}body:not(.locked) #login{display:none}
+#login{min-height:100%;display:grid;place-items:center;padding:24px 18px}#lform{width:min(420px,100%)}#lform label{display:block;margin:12px 0}#lform input{display:block;width:100%;box-sizing:border-box}#lform h2{text-align:center}#lerr{color:var(--red);min-height:1.4em}
+h1{line-height:.9;letter-spacing:.02em;text-align:center}h1 span{display:block;font-size:clamp(68px,22vw,132px);font-weight:900;background:linear-gradient(100deg,var(--ink) 30%,var(--amber) 50%,var(--ink) 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .8s cubic-bezier(.2,1.6,.4,1) both,shine 3.5s linear infinite}
+h1 span+span{font-size:clamp(96px,32vw,190px);background-image:linear-gradient(100deg,var(--amber) 30%,#fff 50%,var(--amber) 70%);filter:drop-shadow(0 0 26px #f5a52466);animation-delay:.2s,0s}
+@keyframes pop{from{opacity:0;transform:translateY(-40px) scale(.6)}}@keyframes shine{to{background-position:-250% 0}}
+.pick{display:flex;flex-wrap:wrap;gap:10px}.pick .btn{flex:1;text-align:center;position:relative}.pick .vh{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;box-sizing:border-box;opacity:0;font-size:0;cursor:pointer}.shot{width:100%;max-height:45vh;object-fit:contain;border-radius:16px}
+[hidden]{display:none!important}
+#lang{width:auto;max-width:140px;position:fixed;z-index:40;top:calc(10px + env(safe-area-inset-top,0px));right:10px;padding:9px 12px;border-radius:12px;background:var(--panel);color:var(--ink);border:1px solid var(--line);font:inherit}
+</style>
+</head>
+<body class="locked">
+<select id="lang" aria-label="Language"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select>
+<div id="login"><form id="lform"><h1><span>TABLET</span><span>TIME</span></h1><h2 id="ltitle"></h2>
+<label>Your name<input id="lname" maxlength="40" autocomplete="name"></label><div id="reg"><label>Guardian name (son, daughter…)<input id="lg" maxlength="40"></label><label>Guardian mobile number<input id="lgp" type="tel" inputmode="tel" maxlength="16" placeholder="10-digit number"></label><label>Guardian Telegram code (for automatic messages)<input id="ltg" maxlength="60" autocomplete="off"></label></div>
+<label id="lpinl">4-digit PIN<input id="lpin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+<p id="lerr" role="alert"></p><button class="btn pri wide" type="submit" id="lbtn"></button><button class="btn wide" type="button" id="swap"></button><button class="btn wide" type="button" id="forgot">Forgot PIN? Erase and start again</button></form></div>
+<div class="wrap">
+<header><button class="mini" id="menu" type="button" aria-label="Open menu" aria-expanded="false">☰</button><span class="logo"><i></i>Tablet Time</span></header>
+<div id="shade"></div>
+<aside id="side" aria-label="Menu">
+  <span class="logo"><i></i>Tablet Time</span>
+  <button data-go="home" class="cur" type="button">🏠 Home</button>
+  <button id="add2" type="button">➕ Add tablet</button>
+  <button data-go="vault" type="button">🗂 My Health Locker</button>
+  <button data-go="features" type="button">✨ Features</button>
+  <button data-go="help" type="button">❓ Help and privacy</button>
+  <button id="test" type="button">📨 Test guardian message</button>
+  <button id="inst" type="button" hidden>📲 Install app</button>
+  <button id="bell" type="button">🔔 Turn on reminders</button>
+  
+  <button id="exp" type="button">⬇ Download backup</button>
+  <button id="imp" type="button">⬆ Restore backup</button>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <div class="me"><b id="pi"></b><span><span id="pn"></span><small id="pg"></small></span></div>
+  <button id="edit" type="button">✏️ Edit profile</button><button id="out" type="button">🚪 Log out</button>
+</aside>
+<main>
+<section data-view="home" class="on">
+  <h1 aria-label="Tablet Time"><span>TABLET</span><span>TIME</span></h1>
+  <p class="lede" id="clock"></p>
+  <div class="phone" aria-live="polite"><small id="when"></small><h4 id="drug"></h4><div class="photo" id="photo"></div><small id="desc"></small>
+    <div class="row"><button class="btn pri" id="take" type="button">Mark as taken</button><button class="btn" id="skip" type="button">Mark as missed</button></div>
+    <button class="btn ghost" id="reset" type="button">Start the day again</button></div>
+  <div class="bar-p"><i id="prog"></i></div><div class="rail" id="rail" aria-hidden="true"></div>
+  <ul class="meds" id="meds"></ul>
+  <button class="btn pri wide" id="add" type="button">＋ Add tablet</button>
+  <h3>Family dashboard</h3><ul class="feed" id="feed"></ul>
+</section>
+<section data-view="vault">
+  <h2>My Health Locker</h2>
+  <p class="sub">Choose a section and save what you have. Refill dates are worked out from the tablets you added above.</p>
+  <div class="vault" id="tabs"></div>
+  <div class="vpanel" id="vpanel"></div>
+</section>
+<section data-view="features"><h2>Every dose, right on cue.</h2><p class="sub">A photo of the exact tablet, a ringing reminder and a one-tap family message.</p><div class="feat">
+    <div><h3>Photo reminders</h3><p>Each reminder shows the tablet itself, so the right pill is taken at the right time.</p></div>
+    <div><h3>Missed-dose alerts</h3><p>Mark a dose as missed and send the family a ready WhatsApp message.</p></div>
+    <div><h3>Refill reminders</h3><p>You hear before the strip runs out, not after.</p></div>
+    <div><h3>Doctor visit reminders</h3><p>Appointments are announced ahead of time, with the prescription ready to show.</p></div>
+    <div><h3>One health vault</h3><p>Blood group, medicine allergies, reports and prescriptions live together in one place.</p></div>
+    <div><h3>A shared family dashboard</h3><p>Everyone sees the same picture of today, wherever they are.</p></div>
+  </div></section>
+<section data-view="help"><h2>Help and privacy</h2>
+  <details open><summary>How do I hear the reminder?</summary><p>Keep this page open, turn the phone volume up and tap “Turn on reminders”. Keep a phone alarm too for important medicines.</p></details>
+  <details><summary>Where is my data?</summary><p>Your tablets, photos, PIN and guardian number stay only in this browser and are not uploaded, except what the reminder service needs: tablet names, times, your name, and the guardian number and code. When automatic alerts are set up, your name and the missed tablet name pass through the alert service and Telegram. The PIN locks the screen but does not encrypt the data, so use your phone lock too. Backup files are not locked; keep them safe. Download a backup before clearing browser data or changing phones.</p></details>
+  <details><summary>Is this medical advice?</summary><p>No. Follow your doctor’s prescription. In an emergency call 108 or 112.</p></details>
+</section>
+</main>
+<dialog id="sheet"><button class="mini x" type="button">✕ Close</button><h2>Add tablet</h2><form class="form" id="medform">
+        <label>For<input name="who" placeholder="Amma" autocomplete="off"></label>
+        <label>Tablet name<input name="med" required placeholder="Metformin" autocomplete="off"></label>
+        <label>Strength<input name="dose" placeholder="500 mg" autocomplete="off"></label>
+        <label>Reminder time<input name="t" type="time" value="08:00"></label>
+        <label>How many tablets do you have?<input name="stock" type="number" min="1" max="9999" required></label><label>Tablets each time<input name="per" type="number" min="1" max="20" value="1"></label><div id="pick" class="full"></div>
+        <label class="full">Note<input name="note" placeholder="After breakfast" autocomplete="off"></label>
+        <button class="btn pri full" type="submit">Add tablet</button>
+      </form></dialog>
+<dialog id="ring"><h2 id="rname"></h2><p id="rnote"></p><div id="rimg"></div><button class="btn pri wide" id="rtake" type="button">✓ Taken</button><button class="btn wide" id="rlater" type="button">Remind me in 5 minutes</button><button class="btn wide" id="rmiss" type="button">Missed</button></dialog>
+<dialog id="viewer"><button class="mini x" type="button">✕ Close</button><img id="vimg" alt="Tablet photo"></dialog>
+<div id="alert" role="alert" hidden></div>
+<footer>Created &amp; designed by<b>UDAY CHARAN</b><div class="skills"><span>Video Editor</span><span>Web Designer</span><span>App Designer</span><span>Artist</span></div><small>© 2026 Tablet Time</small></footer>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var KEY='tablettime-v1',day=new Date().toDateString(),S=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+function str(x,n){return typeof x==='string'?x.slice(0,n||80):''}
+function clean(d){
+  var o={meds:[],v:{},day:str(d&&d.day,40)||day};
+  (d&&Array.isArray(d.meds)?d.meds:[]).slice(0,100).forEach(function(m,i){
+    if(!m||!str(m.med))return;
+    o.meds.push({id:+m.id||Date.now()+i,who:str(m.who,40)||'Me',med:str(m.med),dose:str(m.dose,30),note:str(m.note,120),per:Math.min(20,Math.max(1,Math.floor(+m.per)||1)),
+      t:/^([01]\d|2[0-3]):[0-5]\d$/.test(m.t)?m.t:'08:00',stock:Math.min(9999,Math.max(0,Math.floor(+m.stock)||0)),
+      s:/^(taken|missed)$/.test(m.s)?m.s:'pending',photo:/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(m.photo)?m.photo:''});
+  });
+  ['blood','allergy','report','rx','appt'].forEach(function(k){
+    var a=d&&d.v&&d.v[k];if(!Array.isArray(a))return;
+    o.v[k]=a.slice(-100).filter(Boolean).map(function(e,i){return{id:+e.id||i+1,w:str(e.w,40),a:str(e.a,120),b:str(e.b,120),c:str(e.c,200),p:/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(e.p)?e.p:''}});
+  });
+  return o;
+}
+S=clean(S);
+if(S.day!==day){S.meds.forEach(function(m){m.s='pending'});S.day=day}
+function save(){sync();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){log('bad','Could not save.');alertBox('Storage is full, so this change was not saved. Remove an old tablet photo.')}}
+function t12(t){var p=t.split(':'),n=+p[0];return(n%12||12)+':'+p[1]+(n<12?' am':' pm')}
+function now(){return new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+var feed=$('feed');
+function log(c,x){var li=h('li');li.appendChild(h('time','',now()));li.appendChild(h('span',c,x));feed.insertBefore(li,feed.firstChild)}
+function byTime(a,b){return a.t<b.t?-1:1}
+function nextDue(){return S.meds.filter(function(m){return m.s==='pending'}).sort(byTime)[0]}
+
+function renderPhone(){
+  var m=nextDue(),ph=$('photo'),none=!S.meds.length;
+  ph.textContent='';
+  $('take').disabled=$('skip').disabled=!m;
+  if(m){
+    $('when').textContent=m.who+' at '+t12(m.t);
+    $('drug').textContent=m.med+(m.dose?' '+m.dose:'');
+    $('desc').textContent=m.note||'Take as prescribed.';
+    if(m.photo){var im=h('img');im.src=m.photo;im.alt='Photo of '+m.med;ph.appendChild(im)}
+    else ph.appendChild(h('div','pill',m.med.slice(0,2).toUpperCase()));
+  }else{
+    $('when').textContent=none?'No tablets yet':'Today';
+    $('drug').textContent=none?'Add the first tablet':'All doses done';
+    $('desc').textContent=none?'Use the form to add a tablet with its photo.':'Everyone is set for the day.';
+    ph.appendChild(h('div','pill',none?'+':'✓'));
+  }
+  var tk=S.meds.filter(function(x){return x.s==='taken'}).length;
+  $('prog').style.width=(S.meds.length?tk/S.meds.length*100:0)+'%';
+  rail();
+}
+function renderList(){
+  var ul=$('meds');ul.textContent='';
+  if(!S.meds.length){var li=h('li');li.appendChild(h('small','','No tablets added yet.'));ul.appendChild(li);return}
+  S.meds.slice().sort(byTime).forEach(function(m){
+    var li=h('li'),d=h('div');
+    d.appendChild(h('b','',m.med+(m.dose?' '+m.dose:'')));d.appendChild(h('br'));
+    d.appendChild(h('small',m.stock<=5?'low':'',m.who+' at '+t12(m.t)+'. '+m.stock+' tablets left.'));
+    if(m.photo){var t=h('img','thumb');t.src=m.photo;t.alt=m.med;li.appendChild(t)}
+    li.appendChild(d);
+    var r=h('button','mini','Remove');r.type='button';
+    r.onclick=function(){S.meds=S.meds.filter(function(x){return x.id!==m.id});save();all()};
+    li.appendChild(r);ul.appendChild(li);
+  });
+}
+function sample(){
+  [['Metformin','500 mg','08:00','After breakfast',6],['Amlodipine','5 mg','14:00','One with water',20],['Atorvastatin','10 mg','21:00','After dinner',15]].forEach(function(x,i){
+    S.meds.push({id:Date.now()+i,who:'Amma',med:x[0],dose:x[1],t:x[2],note:x[3],stock:x[4],s:'pending',photo:''});
+  });
+  save();all();log('info','Sample tablets added for Amma.');
+}
+$('take').onclick=function(){var q=nat();if(q)q.stop().catch(function(){});
+  var m=nextDue();if(!m)return;
+  m.s='taken';m.stock=Math.max(0,m.stock-(m.per||1));cloudDone(m.id);
+  log('ok',m.who+' took '+m.med+'.');
+  if(m.stock<=5)log('info','Refill reminder: '+m.med+' has '+m.stock+' tablets left.');
+  save();all();
+};
+$('skip').onclick=function(){var q=nat();if(q)q.stop().catch(function(){});
+  var m=nextDue();if(!m)return;
+  m.s='missed';
+  log('bad','Missed dose: '+m.med+' ('+m.who+').');
+  cloudDone(m.id);alertBox('Missed dose: '+m.med+' ('+m.who+')',true);
+  save();all();
+};
+$('reset').onclick=function(){S.meds.forEach(function(m){m.s='pending'});save();all();log('info','New day. All reminders are set.')};
+$('medform').onsubmit=function(e){
+  e.preventDefault();
+  var f=e.target,fd=f.elements;
+  var m={id:Date.now(),who:fd.who.value.trim()||'Me',med:fd.med.value.trim(),dose:fd.dose.value.trim(),t:fd.t.value||'08:00',stock:Math.max(0,+fd.stock.value||0),note:fd.note.value.trim(),per:Math.max(1,+fd.per.value||1),s:'pending',photo:''};
+  if(!m.med)return;
+  if(S.meds.length>=100){log('bad','Limit of 100 tablets reached.');return}
+  var keep=fd.who.value;
+  function done(){if(mins(m.t)<nowM())rung[m.id]=1;$('sheet').close();S.meds.push(m);save();all();log('info','Added '+m.med+' for '+m.who+'. Reminder set for '+t12(m.t)+'.');f.reset();fd.who.value=keep;shot='';newPick();tick()}
+  if(!shot){$('pick').querySelector('.low').textContent='Add a photo of the tablet first.';return}
+  m.photo=shot;done();
+};
+
+var CATS=[
+ {k:'blood',t:'Blood group',f:[['w','For','text'],['a','Blood group','select',['A+','A-','B+','B-','AB+','AB-','O+','O-']]]},
+ {k:'allergy',t:'Medicine allergies',f:[['w','For','text'],['a','Allergic to (medicine)','text'],['b','Reaction (optional)','text']]},
+ {k:'report',t:'Lab reports',f:[['w','For','text'],['a','Report name','text'],['b','Date','date'],['c','Notes','text'],['p','Photo','photo']]},
+ {k:'rx',t:'Prescriptions',f:[['w','For','text'],['a','Doctor or clinic','text'],['b','Date','date'],['c','Medicines prescribed','text'],['p','Photo','photo']]},
+ {k:'appt',t:'Doctor appointments',f:[['w','For','text'],['a','Doctor','text'],['b','Date and time','datetime-local'],['c','Place','text']]},
+ {k:'refill',t:'Refill dates'}
+];
+var cur='blood';
+function fmt(f,v){
+  if(!v)return '';
+  if(f[2]==='date')return new Date(v+'T00:00').toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'});
+  if(f[2]==='datetime-local')return new Date(v).toLocaleString([],{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+  return v;
+}
+function days(v){return Math.ceil((new Date(v)-Date.now())/864e5)}
+function when(d){return d<0?'past':d===0?'today':d===1?'tomorrow':'in '+d+' days'}
+function renderVault(){
+  var tabs=$('tabs');tabs.textContent='';
+  CATS.forEach(function(c){var b=h('button',c.k===cur?'on':'',c.t);b.type='button';b.setAttribute('aria-pressed',c.k===cur);b.onclick=function(){cur=c.k;renderVault()};tabs.appendChild(b)});
+  var p=$('vpanel');p.textContent='';
+  var c=CATS.filter(function(x){return x.k===cur})[0],ul=h('ul','entries');
+  if(c.k==='refill'){
+    if(!S.meds.length)ul.appendChild(h('li','','Add a tablet above and its refill date appears here.'));
+    S.meds.slice().sort(function(a,b){return a.stock-b.stock}).forEach(function(m){
+      var li=h('li'),d=h('div'),left=Math.floor(m.stock/(m.per||1)),end=new Date(Date.now()+left*864e5).toLocaleDateString([],{day:'numeric',month:'short'});
+      d.appendChild(h('b','',m.med+(m.dose?' '+m.dose:'')));d.appendChild(h('br'));
+      d.appendChild(h('small',m.stock<=5?'low':'',m.who+'. '+m.stock+' tablets left ('+left+' days), refill by '+end+'.'));
+      li.appendChild(d);ul.appendChild(li);
+    });
+    p.appendChild(ul);return;
+  }
+  var form=h('form','form'),pic='';
+  c.f.forEach(function(x){
+    if(x[2]==='photo'){form.appendChild(picker(1200,function(u){pic=u}));return}
+    var l=h('label','',x[1]),i;
+    if(x[2]==='select'){i=h('select');x[3].forEach(function(o){i.appendChild(h('option','',o))})}
+    else{i=h('input');i.type=x[2];i.autocomplete='off'}
+    i.name=x[0];if(x[2]==='text')i.maxLength=120;i.required=x[0]==='a';
+    l.appendChild(i);form.appendChild(l);
+  });
+  var sb=h('button','btn pri full','Save');sb.type='submit';form.appendChild(sb);
+  form.onsubmit=function(e){
+    e.preventDefault();var o={id:Date.now()};
+    c.f.forEach(function(x){o[x[0]]=x[2]==='photo'?pic:form.elements[x[0]].value.trim()});
+    if(c.f.some(function(x){return x[2]==='photo'})&&!pic){form.querySelector('.low').textContent='Add a photo first.';return}
+    S.v[c.k]=(S.v[c.k]||[]).concat(o);save();renderVault();
+    if(c.k==='appt'&&o.b&&days(o.b)<=2&&days(o.b)>=0)log('info','Appointment reminder: '+o.a+' '+when(days(o.b))+'.');
+  };
+  p.appendChild(form);
+  var list=S.v[c.k]||[];
+  if(!list.length)ul.appendChild(h('li','',''));
+  list.forEach(function(e){
+    var li=h('li'),d=h('div');
+    d.appendChild(h('b','',fmt(c.f[1],e.a)||'Saved'));d.appendChild(h('br'));
+    var rest=[e.w].concat(c.f.slice(2).filter(function(x){return x[2]!=='photo'}).map(function(x){return fmt(x,e[x[0]])})).filter(Boolean);
+    if(c.k==='appt'&&e.b)rest.push(when(days(e.b)));
+    d.appendChild(h('small','',rest.join(', ')));
+    if(e.p){var t=h('img','thumb');t.src=e.p;t.alt=c.t;li.appendChild(t)}
+    li.appendChild(d);
+    var r=h('button','mini','Remove');r.type='button';
+    r.onclick=function(){S.v[c.k]=S.v[c.k].filter(function(x){return x.id!==e.id});save();renderVault()};
+    li.appendChild(r);ul.appendChild(li);
+  });
+  p.appendChild(ul);
+}
+function all(){renderList();renderPhone();renderVault()}
+function mins(t){return +t.slice(0,2)*60+ +t.slice(3)}
+function nowM(){var d=new Date();return d.getHours()*60+d.getMinutes()}
+function rail(){
+  var r=$('rail');r.textContent='';
+  function at(e,n){e.style.left=n/14.4+'%';r.appendChild(e)}
+  at(h('b'),nowM());S.meds.forEach(function(m){at(h('i',m.s),mins(m.t))});
+}
+function alertBox(msg,share){
+  var a=$('alert');a.textContent='';a.appendChild(h('p','',msg));
+  if(share&&U){auto(msg);var txt=encodeURIComponent('Tablet Time: '+U.name+', '+msg);
+    [['WhatsApp '+U.g,'https://wa.me/'+U.gp+'?text='+txt],['SMS '+U.g,'sms:+'+U.gp+'?&body='+txt]].forEach(function(x){var w=h('a','btn pri',x[0]);w.href=x[1];w.target='_blank';w.rel='noopener noreferrer';a.appendChild(w)})}
+  var x=h('button','btn','Close');x.type='button';x.onclick=function(){a.hidden=true};a.appendChild(x);a.hidden=false;
+}
+var rung={},later={},cur2=null,loop=null,lock=null,tone=new Audio('ringtone.mp3'),ready=false;
+tone.loop=true;tone.preload='auto';tone.volume=1;
+function unlock(){if(ready||$('ring').open)return;ready=true;tone.muted=true;var p=tone.play();if(p)p.then(function(){tone.pause();tone.currentTime=0;tone.muted=false}).catch(function(){ready=false;tone.muted=false})}
+document.addEventListener('pointerdown',unlock);
+function beep(){if(nat())return;if(navigator.vibrate)navigator.vibrate([400,150,400]);tone.muted=false;tone.currentTime=0;var p=tone.play();if(p)p.catch(function(){})}
+function quiet(){tone.pause();tone.currentTime=0;clearInterval(loop);if(navigator.vibrate)navigator.vibrate(0)}
+function ring(m){
+  cur2=m.id;rung[m.id]=1;since=Date.now();
+  $('rname').textContent=m.med+(m.dose?' '+m.dose:'');
+  $('rnote').textContent=m.who+', '+t12(m.t)+'. '+(m.note||'Take as prescribed.');
+  var box=$('rimg');box.textContent='';
+  if(m.photo){var im=h('img');im.src=m.photo;im.alt=m.med;box.appendChild(im)}else box.appendChild(h('div','pill',m.med.slice(0,2).toUpperCase()));
+  if($('sheet').open)$('sheet').close();if($('viewer').open)$('viewer').close();
+  $('ring').showModal();
+  var n=0;quiet();beep();loop=setInterval(function(){if(navigator.vibrate)navigator.vibrate([400,150,400]);if(++n>300)quiet()},2000);
+  try{if(window.Notification&&Notification.permission==='granted')new Notification('Tablet Time',{body:'Time for '+m.med+' ('+m.who+')'})}catch(e){}
+}
+function answer(kind){
+  var m=S.meds.filter(function(x){return x.id===cur2})[0];
+  quiet();var q=nat();if(q)q.stop().catch(function(){});$('ring').close();if(kind!=='later')cloudDone(cur2);
+  if(!m||m.s!=='pending')return;
+  if(kind==='later'){later[m.id]=Date.now()+300000;delete rung[m.id];return}
+  m.s=kind;
+  if(kind==='taken'){m.stock=Math.max(0,m.stock-(m.per||1));cloudDone(m.id);log('ok',m.who+' took '+m.med+'.')}
+  else{log('bad','Missed dose: '+m.med+' ('+m.who+').');alertBox('Missed dose: '+m.med+' ('+m.who+')',true)}
+  save();all();tick();
+}
+$('rtake').onclick=function(){answer('taken')};
+$('rlater').onclick=function(){answer('later')};
+$('rmiss').onclick=function(){answer('missed')};
+$('ring').addEventListener('pointerdown',function(){if(tone.paused){tone.muted=false;tone.play().catch(function(){})}});
+$('ring').oncancel=function(e){e.preventDefault()};
+document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});
+function tick(){
+  if(document.body.classList.contains('locked'))return;
+  pullNative();
+  if($('ring').open&&Date.now()-since>600000)answer('missed');
+  var d=new Date().toDateString();
+  if(d!==S.day){S.meds.forEach(function(m){m.s='pending'});S.day=d;rung={};later={};save();all()}
+  $('clock').textContent=new Date().toLocaleString([],{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
+  rail();
+  if($('ring').open)return;
+  var due=S.meds.filter(function(m){return m.s==='pending'&&mins(m.t)<=nowM()&&!rung[m.id]&&!(later[m.id]>Date.now())}).sort(byTime)[0];
+  if(due)ring(due);
+}
+function wake(){try{if(navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(l){lock=l},function(){})}catch(e){}}
+$('bell').onclick=function(){
+  unlock();try{if(window.Notification)Notification.requestPermission()}catch(e){}
+  this.textContent='🔔 Reminders on (test sound)';beep();setTimeout(function(){if(!$('ring').open)quiet()},4000);wake();menu(false);pushOn();
+  document.addEventListener('visibilitychange',wake);
+};
+function menu(o){$('side').classList.toggle('open',o);$('shade').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)}
+function go(v){
+  document.querySelectorAll('[data-view]').forEach(function(x){x.classList.toggle('on',x.dataset.view===v)});
+  document.querySelectorAll('[data-go]').forEach(function(x){x.classList.toggle('cur',x.dataset.go===v)});
+  menu(false);scrollTo(0,0);
+}
+$('menu').onclick=function(){menu(true)};$('shade').onclick=function(){menu(false)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
+$('add').onclick=$('add2').onclick=function(){menu(false);$('sheet').showModal()};
+document.querySelectorAll('.x').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
+document.addEventListener('click',function(e){var t=e.target;if(t.tagName==='IMG'&&t.closest('#photo,#meds,#vpanel')){$('vimg').src=t.src;$('viewer').showModal()}});
+$('exp').onclick=function(){
+  var a=h('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='tablet-time-backup.json';a.click();menu(false);alertBox('Backup file saved to your downloads.');
+  setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+};
+$('imp').onclick=function(){$('file').click()};
+$('file').onchange=function(){
+  var f=this.files[0];this.value='';if(!f)return;
+  if(f.size>8388608){log('bad','That backup file is too large.');return}
+  var r=new FileReader();
+  r.onload=function(){try{var d=JSON.parse(r.result);if(!d||!Array.isArray(d.meds))throw 0;S=clean(d);save();all();tick();menu(false);alertBox('Backup restored.')}catch(e){log('bad','This is not a Tablet Time backup file.')}};
+  r.readAsText(f);
+};
+document.addEventListener('click',function(e){
+  var b=e.target;if(b.textContent!=='Remove')return;
+  e.stopPropagation();b.textContent='Tap to confirm';b.focus();
+  b.onblur=function(){b.textContent='Remove'};
+},true);
+window.addEventListener('storage',function(e){if(e.key===KEY){try{S=clean(JSON.parse(e.newValue));all()}catch(x){}}});
+window.addEventListener('error',function(){alertBox('Something went wrong. Reload the page. Your saved data is kept.')});
+var U=null,since=0,shot='',fails=0,wait=0,editing=false;
+function shrink(file,max,ok,bad){
+  if(!file)return;if(file.size>15728640)return bad();
+  var r=new FileReader();r.onerror=bad;
+  r.onload=function(){var im=new Image();im.onerror=bad;
+    im.onload=function(){var c=document.createElement('canvas'),k=Math.min(1,max/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.7))};
+    im.src=r.result};
+  r.readAsDataURL(file);
+}
+function picker(max,set){
+  var box=h('div','full pick'),img=h('img','shot'),msg=h('small','low');box.appendChild(h('b','full','Photo (required)'));img.hidden=true;img.alt='Selected photo';
+  [['📷 Camera','environment'],['🖼 Gallery','']].forEach(function(x){
+    var l=h('label','btn',x[0]),i=h('input','vh');i.type='file';i.accept='image/*';if(x[1])i.setAttribute('capture',x[1]);
+    i.onchange=function(){shrink(i.files[0],max,function(u){img.src=u;img.hidden=false;msg.textContent='';set(u)},function(){msg.textContent='This photo could not be opened. Try a JPG or PNG.'});i.value=''};
+    l.appendChild(i);box.appendChild(l);
+  });
+  box.appendChild(img);box.appendChild(msg);return box;
+}
+function newPick(){var p=$('pick');p.textContent='';p.appendChild(picker(720,function(u){shot=u}))}
+function hash(pin,salt){
+  if(window.crypto&&crypto.subtle){var enc=new TextEncoder();
+    return crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits']).then(function(k){return crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:100000,hash:'SHA-256'},k,256)}).then(function(b){return Array.from(new Uint8Array(b)).join('.')})}
+  var n=5381,t=salt+pin;for(var i=0;i<t.length;i++)n=(n*33^t.charCodeAt(i))>>>0;return Promise.resolve('x'+n);
+}
+var cloud={sub:null},syncT=0,TA;
+function nat(){if(TA===undefined){try{TA=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()?Capacitor.registerPlugin('TabletAlarm'):null}catch(e){TA=null}}return TA}
+function pullNative(){
+  var n=nat();if(!n)return;
+  n.consume().then(function(r){
+    var ids=r.taken||[];
+    ids.forEach(function(id){var m=S.meds.filter(function(x){return String(x.id)===String(id)})[0];
+      if(m&&m.s==='pending'){m.s='taken';m.stock=Math.max(0,m.stock-(m.per||1));cloudDone(m.id);log('ok',m.who+' took '+m.med+'.')}});
+    if(ids.length){save();all()}
+  }).catch(function(){});
+}
+function meta(n){return document.querySelector('meta[name='+n+']').content.replace(/\/$/,'')}
+function b64u(x){var b=atob((x+'='.repeat((4-x.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,function(c){return c.charCodeAt(0)})}
+function api(p,o){return fetch(meta('alert-url')+p,{method:'POST',body:JSON.stringify(o)})}
+function sync(){
+  clearTimeout(syncT);
+  syncT=setTimeout(function(){
+    cachePhotos();var n=nat();if(n&&U)n.schedule({doses:S.meds.map(function(m){return{id:String(m.id),t:m.t,med:m.med,who:m.who,photo:m.photo||''}})}).catch(function(){});
+    if(!cloud.sub||!U)return;
+    api('/sync',{sub:cloud.sub.toJSON(),tz:new Date().getTimezoneOffset(),name:U.name,tg:U.tg,gp:U.gp,doses:S.meds.map(function(m){return{id:String(m.id),t:m.t,med:m.med}})}).catch(function(){});
+  },1500);
+}
+function cachePhotos(){if(!window.caches)return;caches.open('tt-p').then(function(c){S.meds.forEach(function(m){if(m.photo)c.put('_p/'+m.id,new Response(m.photo))})}).catch(function(){})}
+function cloudDone(id){if(cloud.sub)api('/done',{ep:cloud.sub.endpoint,id:String(id)}).catch(function(){})}
+function pushOn(quiet){
+  var say=function(t){if(!quiet)alertBox(t)};
+  if(nat()){say('Alarm reminders are on in this app. They ring loudly even when the app is closed.');return}
+  if(!meta('alert-url')||!meta('vapid-key')||!('serviceWorker' in navigator)||!('PushManager' in window)){say('Background reminders need the hosted app. On iPhone, first use Share, then Add to Home Screen, and open it from there.');return}
+  navigator.serviceWorker.register('sw.js?u='+encodeURIComponent(meta('alert-url'))).then(function(){return navigator.serviceWorker.ready}).then(function(reg){
+    return Notification.requestPermission().then(function(p){
+      if(p!=='granted')throw 0;
+      return reg.pushManager.getSubscription();
+    }).then(function(sub){return sub||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(meta('vapid-key'))})});
+  }).then(function(sub){cloud.sub=sub;sync();say('Background reminders are on. You will get a notification even when the app is closed.')})
+  .catch(function(){say('Could not turn on background reminders. Allow notifications for this app in phone settings.')});
+}
+var ip=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ip=e;$('inst').hidden=false});
+$('inst').onclick=function(){menu(false);if(ip)ip.prompt()};
+var ROWS=[['🏠 Home','🏠 హోమ్','🏠 होम'],['➕ Add tablet','➕ టాబ్లెట్ జోడించండి','➕ गोली जोड़ें'],['🗂 My Health Locker','🗂 నా హెల్త్ లాకర్','🗂 मेरा हेल्थ लॉकर'],['✨ Features','✨ ఫీచర్లు','✨ सुविधाएँ'],['❓ Help and privacy','❓ సహాయం, ప్రైవసీ','❓ मदद और प्राइवेसी'],['📨 Test guardian message','📨 గార్డియన్ మెసేజ్ టెస్ట్','📨 गार्डियन मैसेज टेस्ट'],['🔔 Turn on reminders','🔔 రిమైండర్లు ఆన్ చేయండి','🔔 रिमाइंडर चालू करें'],['⬇ Download backup','⬇ బ్యాకప్ డౌన్‌లోడ్','⬇ बैकअप डाउनलोड'],['⬆ Restore backup','⬆ బ్యాకప్ రీస్టోర్','⬆ बैकअप रीस्टोर'],['✏️ Edit profile','✏️ ప్రొఫైల్ మార్చండి','✏️ प्रोफ़ाइल बदलें'],['🚪 Log out','🚪 లాగ్ అవుట్','🚪 लॉग आउट'],['📲 Install app','📲 యాప్ ఇన్‌స్టాల్ చేయండి','📲 ऐप इंस्टॉल करें'],
+['Mark as taken','వేసుకున్నాను','ले ली'],['Mark as missed','మర్చిపోయాను','छूट गई'],['Start the day again','రోజు మళ్ళీ మొదలుపెట్టండి','दिन फिर से शुरू करें'],['＋ Add tablet','＋ టాబ్లెట్ జోడించండి','＋ गोली जोड़ें'],['Family dashboard','కుటుంబ డాష్‌బోర్డ్','परिवार डैशबोर्ड'],
+['Log in','లాగిన్','लॉग इन'],['Create your profile','మీ ప్రొఫైల్ సృష్టించండి','अपनी प्रोफ़ाइल बनाएँ'],['Start','ప్రారంభించండి','शुरू करें'],['Save','సేవ్ చేయండి','सेव करें'],['Edit profile','ప్రొఫైల్ మార్చండి','प्रोफ़ाइल बदलें'],['Your name','మీ పేరు','आपका नाम'],['Guardian name (son, daughter…)','గార్డియన్ పేరు (కొడుకు, కూతురు…)','गार्डियन का नाम (बेटा, बेटी…)'],['Guardian mobile number','గార్డియన్ మొబైల్ నంబర్','गार्डियन का मोबाइल नंबर'],['Guardian Telegram code (for automatic messages)','గార్డియన్ టెలిగ్రామ్ కోడ్ (ఆటోమేటిక్ మెసేజ్‌ల కోసం)','गार्डियन टेलीग्राम कोड (अपने-आप संदेश के लिए)'],['4-digit PIN','4 అంకెల PIN','4 अंकों का PIN'],['New here? Create profile','కొత్తవారా? ప్రొఫైల్ సృష్టించండి','नए हैं? प्रोफ़ाइल बनाएँ'],['I already have a profile','నాకు ప్రొఫైల్ ఉంది','मेरी प्रोफ़ाइल पहले से है'],['Forgot PIN? Erase and start again','PIN మర్చిపోయారా? తొలగించి మళ్ళీ మొదలుపెట్టండి','PIN भूल गए? मिटाकर फिर शुरू करें'],
+['Add tablet','టాబ్లెట్ జోడించండి','गोली जोड़ें'],['✕ Close','✕ మూసివేయండి','✕ बंद करें'],['For','ఎవరికి','किसके लिए'],['Tablet name','టాబ్లెట్ పేరు','गोली का नाम'],['Strength','మోతాదు','मात्रा'],['Reminder time','రిమైండర్ సమయం','रिमाइंडर का समय'],['How many tablets do you have?','మీ దగ్గర ఎన్ని టాబ్లెట్లు ఉన్నాయి?','आपके पास कितनी गोलियाँ हैं?'],['Tablets each time','ఒక్కసారికి ఎన్ని టాబ్లెట్లు','हर बार कितनी गोलियाँ'],['Note','గమనిక','नोट'],['Photo (required)','ఫోటో (తప్పనిసరి)','फ़ोटो (ज़रूरी)'],['📷 Camera','📷 కెమెరా','📷 कैमरा'],['🖼 Gallery','🖼 గ్యాలరీ','🖼 गैलरी'],
+['✓ Taken','✓ వేసుకున్నాను','✓ ले ली'],['Remind me in 5 minutes','5 నిమిషాల్లో మళ్ళీ గుర్తు చేయండి','5 मिनट बाद फिर याद दिलाएँ'],['Missed','మర్చిపోయాను','छूट गई'],
+['My Health Locker','నా హెల్త్ లాకర్','मेरा हेल्थ लॉकर'],['Blood group','బ్లడ్ గ్రూప్','ब्लड ग्रुप'],['Medicine allergies','మందుల అలర్జీలు','दवाओं की एलर्जी'],['Lab reports','ల్యాబ్ రిపోర్ట్స్','लैब रिपोर्ट'],['Prescriptions','ప్రిస్క్రిప్షన్లు','पर्चे (प्रिस्क्रिप्शन)'],['Doctor appointments','డాక్టర్ అపాయింట్‌మెంట్లు','डॉक्टर अपॉइंटमेंट'],['Refill dates','రీఫిల్ తేదీలు','रीफ़िल की तारीख़ें'],['Allergic to (medicine)','ఏ మందుకు అలర్జీ','किस दवा से एलर्जी'],['Reaction (optional)','ప్రతిచర్య (ఐచ్ఛికం)','प्रतिक्रिया (वैकल्पिक)'],['Report name','రిపోర్ట్ పేరు','रिपोर्ट का नाम'],['Date','తేదీ','तारीख़'],['Notes','గమనికలు','नोट्स'],['Photo','ఫోటో','फ़ोटो'],['Doctor or clinic','డాక్టర్ లేదా క్లినిక్','डॉक्टर या क्लिनिक'],['Medicines prescribed','రాసిన మందులు','लिखी गई दवाएँ'],['Doctor','డాక్టర్','डॉक्टर'],['Place','చోటు','जगह'],
+['Photo reminders','ఫోటో రిమైండర్లు','फ़ोटो रिमाइंडर'],['Missed-dose alerts','మిస్ అయిన డోస్ అలర్ట్‌లు','छूटी खुराक अलर्ट'],['Refill reminders','రీఫిల్ రిమైండర్లు','रीफ़िल रिमाइंडर'],['Doctor visit reminders','డాక్టర్ సందర్శన రిమైండర్లు','डॉक्टर विज़िट रिमाइंडर'],['One health vault','ఒకే హెల్త్ లాకర్','एक ही हेल्थ लॉकर'],['A shared family dashboard','కుటుంబ డాష్‌బోర్డ్','साझा परिवार डैशबोर्ड'],['Every dose, right on cue.','ప్రతి డోస్, సరైన సమయానికి.','हर खुराक, ठीक समय पर।'],
+['Help and privacy','సహాయం, ప్రైవసీ','मदद और प्राइवेसी'],['How do I hear the reminder?','రిమైండర్ ఎలా వినిపిస్తుంది?','रिमाइंडर कैसे सुनाई देगा?'],['Where is my data?','నా డేటా ఎక్కడ ఉంది?','मेरा डेटा कहाँ है?'],['Is this medical advice?','ఇది వైద్య సలహానా?','क्या यह चिकित्सा सलाह है?']];
+var L={te:{},hi:{}},orig=new WeakMap(),lang='en',busy=false;
+ROWS.forEach(function(r){L.te[r[0]]=r[1];L.hi[r[0]]=r[2]});
+function trNode(n){
+  var t=n.nodeValue,e=orig.get(n),k=(e&&t===e.out)?e.k:t.trim();if(!k)return;
+  var v=t.match(/^\s*/)[0]+(lang==='en'?k:(L[lang][k]||k))+t.match(/\s*$/)[0];
+  if(v!==t){busy=true;n.nodeValue=v;busy=false}
+  orig.set(n,{k:k,out:v});
+}
+function trAll(root){var w=document.createTreeWalker(root,4),n,p;while(n=w.nextNode()){p=n.parentNode.tagName;if(p!=='SCRIPT'&&p!=='STYLE'&&p!=='OPTION')trNode(n)}}
+new MutationObserver(function(ms){if(busy||lang==='en')return;ms.forEach(function(m){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(function(a){if(a.nodeType===3)trNode(a);else if(a.nodeType===1)trAll(a)})})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+function setLang(l){lang=L[l]?l:'en';document.documentElement.lang=lang;$('lang').value=lang;trAll(document.body);try{localStorage.setItem('tt-lang',lang)}catch(e){}}
+$('lang').onchange=function(){setLang(this.value)};
+try{setLang(localStorage.getItem('tt-lang'))}catch(e){}
+var users=[],isNew=false,queue=[];
+function keyOf(id){return id==='v1'?'tablettime-v1':'tt-d-'+id}
+function saveUsers(){try{localStorage.setItem('tt-users',JSON.stringify(users))}catch(e){}}
+function find(n){n=n.toLowerCase();return users.filter(function(x){return x.name.toLowerCase()===n})[0]}
+function auto(msg){
+  var url=document.querySelector('meta[name=alert-url]').content.replace(/\/$/,'');
+  if(!url||(!U.tg&&!cloud.sub))return;
+  fetch(url+'/alert',{method:'POST',body:JSON.stringify({code:U.tg,ep:cloud.sub?cloud.sub.endpoint:'',text:U.name+': '+msg})})
+    .then(function(r){if(!r.ok)throw 0;log('ok','Message sent to '+U.g+' on Telegram.')})
+    .catch(function(){if(!navigator.onLine)queue.push(msg);log('bad','Automatic message failed. Use WhatsApp or SMS.')});
+}
+window.addEventListener('online',function(){queue.splice(0).forEach(auto)});
+function screen(){
+  var reg=editing||isNew;
+  $('reg').hidden=!reg;$('forgot').hidden=reg;$('swap').hidden=editing;$('lerr').textContent='';$('lpin').value='';
+  $('ltitle').textContent=editing?'Edit profile':isNew?'Create your profile':'Log in';
+  $('lbtn').textContent=editing?'Save':isNew?'Start':'Log in';
+  $('swap').textContent=isNew?'I already have a profile':'New here? Create profile';
+  if(editing){$('lname').value=U.name;$('lg').value=U.g;$('lgp').value=U.gp;$('ltg').value=U.tg}
+  document.body.classList.add('locked');
+}
+function enter(){
+  editing=false;KEY=keyOf(U.id);S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  S=clean(S);feed.textContent='';
+  document.body.classList.remove('locked');try{sessionStorage.setItem('tt-in',U.id)}catch(e){}
+  $('pi').textContent=U.name.slice(0,2).toUpperCase();$('pn').textContent=U.name;$('pg').textContent='Guardian: '+U.g;
+  go('home');all();tick();cachePhotos();sync();
+  if(window.Notification&&Notification.permission==='granted')pushOn(true);
+}
+$('lform').onsubmit=function(e){
+  e.preventDefault();var pin=$('lpin').value,name=$('lname').value.trim(),err=$('lerr');
+  if(!name||!/^\d{4}$/.test(pin)){err.textContent='Enter your name and a 4-digit PIN.';return}
+  if(!editing&&!isNew){
+    var a=find(name);
+    if(!a){err.textContent='No profile with this name on this phone.';return}
+    if(Date.now()<wait){err.textContent='Too many tries. Wait 30 seconds.';return}
+    hash(pin,a.salt).then(function(x){if(x===a.pin){fails=0;U=a;enter()}else{err.textContent='Wrong PIN.';if(++fails>=5){fails=0;wait=Date.now()+30000}}});return;
+  }
+  var g=$('lg').value.trim(),gp=$('lgp').value.replace(/\D/g,''),tg=$('ltg').value.trim(),other=find(name);
+  if(gp.length===10)gp='91'+gp;
+  if(!g||gp.length<11||gp.length>15){err.textContent='Enter the guardian name and a valid mobile number.';return}
+  if(other&&(!editing||other.id!==U.id)){err.textContent='This name is already used. Choose another.';return}
+  var salt=Date.now()+'-'+Math.random(),id=editing?U.id:String(Date.now());
+  hash(pin,salt).then(function(x){
+    U={id:id,name:name,g:g,gp:gp,tg:tg,salt:salt,pin:x};
+    users=users.filter(function(u){return u.id!==id}).concat(U);saveUsers();isNew=false;enter();
+  });
+};
+$('swap').onclick=function(){isNew=!isNew;screen()};
+$('edit').onclick=function(){menu(false);editing=true;screen()};
+$('test').onclick=function(){go('home');alertBox('this is a test message.',true)};
+$('out').onclick=function(){quiet();try{sessionStorage.removeItem('tt-in')}catch(e){}location.reload()};
+$('forgot').onclick=function(){
+  var a=find($('lname').value.trim());
+  if(!a){$('lerr').textContent='Type the profile name first.';return}
+  if(this.textContent!=='Tap again to erase this profile'){this.textContent='Tap again to erase this profile';return}
+  users=users.filter(function(u){return u!==a});saveUsers();try{localStorage.removeItem(keyOf(a.id))}catch(e){}location.reload();
+};
+function fix(u,id){return u&&u.pin&&/^\d{11,15}$/.test(u.gp)?{id:str(id||u.id,20),name:str(u.name,40),g:str(u.g,40),gp:u.gp,tg:str(u.tg,60),salt:str(u.salt,60),pin:str(u.pin,200)}:null}
+try{var l=JSON.parse(localStorage.getItem('tt-users'));if(Array.isArray(l))users=l.map(function(u){return fix(u)}).filter(Boolean);
+  else{var o=fix(JSON.parse(localStorage.getItem('tt-user')),'v1');if(o){users=[o];saveUsers();localStorage.removeItem('tt-user')}}}catch(e){}
+newPick();isNew=!users.length;
+var inside='';try{inside=sessionStorage.getItem('tt-in')}catch(e){}
+U=users.filter(function(u){return u.id===inside})[0]||null;
+if(U)enter();else screen();
+setInterval(tick,10000);
+all();tick();
+log('info',S.meds.length?S.meds.length+' tablets are set for today.':'Add a tablet to start reminders.');
+(S.v.appt||[]).forEach(function(a){if(a.b&&days(a.b)>=0&&days(a.b)<=2)log('info','Appointment reminder: '+a.a+' '+when(days(a.b))+'.')});
+})();
+</script>
+</body>
+</html>
